@@ -1,24 +1,13 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import React, { useState, useEffect } from "react";
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-import axios from "axios";
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardContent from '@material-ui/core/CardContent';
-import CardHeader from '@material-ui/core/CardHeader';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
 import styles from './app.module.css';
-import Breadcrumbs from '@material-ui/core/Breadcrumbs';
 
 
 export default function App() {
-
-  const handleClick = (e) => {
-    e.preventDefault();
-    return;
- }
 
   return (
 
@@ -46,24 +35,20 @@ export default function App() {
       </Card>
 
 <center>
-         <Typography variant="h3" component="h3" color="textSecondary" gutterBottom>
-                  You can light your path through MIT with other course scheduling services. But only FireRoad053 can reasonable <div style={{color:"blue"}}><i><strong>OPTIMIZE</strong></i></div> your journey through this mystical land.
+         <Typography variant="h3" component="h3" color="text.secondary" gutterBottom>
+                  You can light your path through MIT with other course scheduling services. But only FireRoad053 can reasonable <span style={{color:"blue", display:"block"}}><i><strong>OPTIMIZE</strong></i></span> your journey through this mystical land.
               </Typography>
               <br></br>
-                            <Typography variant="h9" component="h4" color="textSecondary" gutterBottom>
+                            <Typography component="h4" color="text.secondary" gutterBottom>
 FireRoad053 is the new best way to plan your path through MIT. Plan for both the upcoming semester and the years ahead, all in one place. You can view up-to-date course requirements and browse subjects.
               </Typography>
 <br></br>
-            <Link href={{ pathname: '/Classes'}}>
-                    <Button variant="contained" color="textSecondary">Play around with classes information!</Button>
-            </Link>
+            <Button component={Link} href="/Classes" variant="contained">Play around with classes information!</Button>
           <br></br>
           <br></br>
           <br></br>
 
-            <Link href={{ pathname: '/Input'}}>
-                    <Button variant="contained" color="textSecondary">Enter Information To Plan Your Classes!</Button>
-            </Link>
+            <Button component={Link} href="/Input" variant="contained">Enter Information To Plan Your Classes!</Button>
 
 
 </center>
