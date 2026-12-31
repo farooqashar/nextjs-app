@@ -1,68 +1,22 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import React, { useState, useEffect } from "react";
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-import axios from "axios";
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardContent from '@material-ui/core/CardContent';
-import CardHeader from '@material-ui/core/CardHeader';
+import { useState } from "react";
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
 import styles from './app.module.css';
-import Breadcrumbs from '@material-ui/core/Breadcrumbs';
-import TextField from '@material-ui/core/TextField';
-import Autocomplete from '@material-ui/lab/Autocomplete';
-import CardMedia from '@material-ui/core/CardMedia';
-import Collapse from '@material-ui/core/Collapse';
-import Avatar from '@material-ui/core/Avatar';
-import IconButton from '@material-ui/core/IconButton';
-import { red } from '@material-ui/core/colors';
-import FavoriteIcon from '@material-ui/icons/Favorite';
-import ShareIcon from '@material-ui/icons/Share';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
-import { makeStyles } from '@material-ui/core/styles';
-import clsx from 'clsx';
-import LinkIcon from '@material-ui/icons/Link';
-import Grid from '@material-ui/core/Grid';
-import Slider from '@material-ui/core/Slider';
-import VolumeUp from '@material-ui/icons/VolumeUp';
-import Input from '@material-ui/core/Input';
-import FlatButton from '@material-ui/core/Input';
-import Dialog from '@material-ui/core/Dialog';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
+import TextField from '@mui/material/TextField';
+import Grid from '@mui/material/Grid';
+import Slider from '@mui/material/Slider';
+import OutlinedInput from '@mui/material/OutlinedInput';
 
 
-export default function userInput() {
+export default function UserInput() {
 
-const [value, setValue] = useState()
-const [rating,setRating] = useState()
-const [open,setOpen] = useState(false)
-const [dialogOpen,setDialogOpen] = useState(false)
-
-    // const actions = [
-    //   <FlatButton
-    //     type="reset"
-    //     label="Reset"
-    //     secondary={true}
-    //     style={{ float: 'left' }}
-    //     />,
-    //   <FlatButton
-    //     label="Cancel"
-    //     primary={true}
-    //     onClick={this.handleClose}
-    //     />,
-    //   <FlatButton
-    //     type="submit"
-    //     label="Submit"
-    //     primary={true}
-    //     />,
-    // ];
-
-  const handleClick = (e) => {
-    e.preventDefault();
-    return;
- }
+const [value, setValue] = useState('')
+const [rating,setRating] = useState('')
 
 const handleSliderChange = (event, newValue) => {
     setValue(newValue);
@@ -81,9 +35,9 @@ const handleInputChange = (event) => {
   };
 
   const handleBlurRating = () => {
-    if (value < 0) {
+    if (rating < 0) {
       setRating(0);
-    } else if (value > 100) {
+    } else if (rating > 100) {
       setRating(100);
     }
   };
@@ -104,7 +58,7 @@ const handleInputChange = (event) => {
 
             
             <Breadcrumbs aria-label="breadcrumb">
-              <Link color="secondary" href="/" onClick={(event) => event.preventDefault()}>
+              <Link href="/">
                 Home Page
               </Link>
             </Breadcrumbs>
@@ -144,24 +98,23 @@ const handleInputChange = (event) => {
       <Typography variant = "h5" component = "h1" id="input-slider" gutterBottom>
         Weight for Course Hour (Utility Function)
       </Typography>
-      <h9>Choose a value between 0 and 100</h9>
+      <Typography>Choose a value between 0 and 100</Typography>
 
 </center>
 
       <Grid container spacing={2} alignItems="center">
-    <Grid item xs = {12}>
+    <Grid size={12}>
       <Slider
             value={typeof value === 'number' ? value : 0}
             onChange={handleSliderChange}
             aria-labelledby="input-slider"
           />
     </Grid>
-    <Grid item xs>
+    <Grid size="grow">
           <center>
-          <Input
+          <OutlinedInput
             value={value}
             margin="dense"
-            variant = "outlined"
             onChange={handleInputChange}
             onBlur={handleBlur}
             inputProps={{
@@ -185,37 +138,36 @@ const handleInputChange = (event) => {
             {/* <Typography id="input-slider" gutterBottom>
         Weight for Course Ratings 
       </Typography> */}
-    <Grid item xs = {12}>
+    <Grid size={12}>
           <center>
                 <br></br>
 
       <br></br>
       <br></br>
-      <Typography variant = "h5" component = "h1" id="input-slider" gutterBottom>
+      <Typography variant = "h5" component = "h1" id="rating-slider" gutterBottom>
         Weight for Course Rating (Utility Function)
       </Typography>
-      <h9>Choose a value between 0 and 100</h9>
+      <Typography>Choose a value between 0 and 100</Typography>
     </center>
       <Slider
             value={typeof rating === 'number' ? rating : 0}
             onChange={(event,newValue) => setRating(newValue)}
-            aria-labelledby="input-slider"
+            aria-labelledby="rating-slider"
           />
     </Grid>
-    <Grid item xs>
+    <Grid size="grow">
               <center>
-          <Input
+          <OutlinedInput
             value={rating}
             margin="dense"
-            variant = "outlined"
-            onChange={() => setRating(event.target.value === '' ? '' : Number(event.target.value))}
+            onChange={(event) => setRating(event.target.value === '' ? '' : Number(event.target.value))}
             onBlur={handleBlurRating}
             inputProps={{
               step: 10,
               min: 0,
               max: 100,
               type: 'number',
-              'aria-labelledby': 'input-slider',
+              'aria-labelledby': 'rating-slider',
             }}
           />
               </center>
